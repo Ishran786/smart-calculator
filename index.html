@@ -1,61 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Calculator</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProCalc — Desk Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-    <div class="calculator">
-
-        <div class="calculator-header">
-            <h2>Smart Calculator</h2>
-            <button id="theme-toggle">🌙</button>
+  <main class="desk">
+    <div class="calculator" role="application" aria-label="Calculator">
+      <!-- Top Chassis Header -->
+      <header class="calc-header">
+        <div class="brand">
+          <span class="brand-name">PRO<span>CALC</span></span>
+          <span class="brand-model">FX-990</span>
         </div>
-
-        <input
-            type="text"
-            id="display"
-            placeholder="0"
-            readonly
-        >
-
-        <div class="buttons">
-            <button class="action" data-action="clear">AC</button>
-            <button class="action" data-action="delete">DEL</button>
-            <button class="operator" data-value="%">%</button>
-            <button class="operator" data-value="/">÷</button>
-
-            <button data-value="7">7</button>
-            <button data-value="8">8</button>
-            <button data-value="9">9</button>
-            <button class="operator" data-value="*">×</button>
-
-            <button data-value="4">4</button>
-            <button data-value="5">5</button>
-            <button data-value="6">6</button>
-            <button class="operator" data-value="-">−</button>
-
-            <button data-value="1">1</button>
-            <button data-value="2">2</button>
-            <button data-value="3">3</button>
-            <button class="operator" data-value="+">+</button>
-
-            <button data-value="0">0</button>
-            <button data-value=".">.</button>
-            <button class="equal" data-action="calculate">=</button>
+        <div class="solar-panel" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
         </div>
-
-        <div class="history">
-            <h3>Calculation History</h3>
-            <ul id="history-list"></ul>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="historyToggle"
+            title="Toggle History"
+            aria-label="Toggle History"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            title="Switch Theme"
+            aria-label="Switch Theme"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
         </div>
+      </header>
 
+      <!-- Recessed LCD Screen -->
+      <section class="screen-bezel">
+        <div class="screen" id="screen" title="Click result to copy">
+          <div class="screen-meta">
+            <span class="indicator" id="memIndicator" aria-hidden="true">M</span>
+            <span class="indicator" id="errIndicator" aria-hidden="true">E</span>
+            <span class="copy-toast" id="copyToast" role="status" aria-live="polite">COPIED</span>
+          </div>
+          <div class="expression" id="expression" aria-live="off">&nbsp;</div>
+          <div class="display" id="display" aria-live="polite">0</div>
+        </div>
+      </section>
+
+      <!-- Memory Strip -->
+      <div class="memory-row" role="group" aria-label="Memory functions">
+        <button type="button" class="key key-mem" data-action="mc">MC</button>
+        <button type="button" class="key key-mem" data-action="mr">MR</button>
+        <button type="button" class="key key-mem" data-action="m-add">M+</button>
+        <button type="button" class="key key-mem" data-action="m-sub">M−</button>
+      </div>
+
+      <!-- Main Keypad -->
+      <div class="keypad" id="keypad">
+        <button type="button" class="key key-fn" data-action="clear">AC</button>
+        <button type="button" class="key key-fn" data-action="backspace" aria-label="Backspace">⌫</button>
+        <button type="button" class="key key-fn" data-action="percent">%</button>
+        <button type="button" class="key key-op" data-op="/">÷</button>
+
+        <button type="button" class="key" data-num="7">7</button>
+        <button type="button" class="key" data-num="8">8</button>
+        <button type="button" class="key" data-num="9">9</button>
+        <button type="button" class="key key-op" data-op="*">×</button>
+
+        <button type="button" class="key" data-num="4">4</button>
+        <button type="button" class="key" data-num="5">5</button>
+        <button type="button" class="key" data-num="6">6</button>
+        <button type="button" class="key key-op" data-op="-">−</button>
+
+        <button type="button" class="key" data-num="1">1</button>
+        <button type="button" class="key" data-num="2">2</button>
+        <button type="button" class="key" data-num="3">3</button>
+        <button type="button" class="key key-op" data-op="+">+</button>
+
+        <button type="button" class="key" data-action="negate">±</button>
+        <button type="button" class="key" data-num="0">0</button>
+        <button type="button" class="key" data-action="decimal">.</button>
+        <button type="button" class="key key-eq" data-action="equals">=</button>
+      </div>
+
+      <!-- Collapsible History Tape -->
+      <aside class="history-panel" id="historyPanel" aria-label="Calculation history">
+        <div class="history-header">
+          <span>History</span>
+          <button type="button" class="clear-history" id="clearHistory">Clear</button>
+        </div>
+        <ul class="history-list" id="historyList">
+          <li class="history-empty">No calculations yet</li>
+        </ul>
+      </aside>
     </div>
+  </main>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
